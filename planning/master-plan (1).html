@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Master Plan — Single-Vendor E-Commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e2a;
+    --border: #252a38;
+    --accent: #4f8ef7;
+    --accent2: #f7c948;
+    --accent3: #52e09c;
+    --accent4: #f76e6e;
+    --text: #e2e6f0;
+    --muted: #6b738a;
+    --tag-bg: #1e2538;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 40px 20px 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    max-width: 960px;
+    margin: 0 auto 48px;
+    border-left: 4px solid var(--accent);
+    padding-left: 24px;
+  }
+  .header .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    color: #fff;
+    line-height: 1.2;
+  }
+  .header .sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .header .sub span { color: var(--accent2); font-weight: 600; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+
+  /* ── SECTION CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+  }
+  .card.yellow::before { background: linear-gradient(90deg, var(--accent2), #f7a048); }
+  .card.red::before    { background: linear-gradient(90deg, var(--accent4), #f7a048); }
+  .card.green::before  { background: linear-gradient(90deg, var(--accent3), var(--accent)); }
+
+  .card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card h2 .icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── GOAL BOXES ── */
+  .goals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .goals { grid-template-columns: 1fr; } }
+  .goal-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+  .goal-box .g-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .goal-box p { font-size: 14px; color: var(--text); }
+
+  /* ── TECH STACK ── */
+  .stack-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tech-tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tech-tag .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── AGENT TABLE ── */
+  .agent-list { display: flex; flex-direction: column; gap: 12px; }
+  .agent-row {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .agent-row { grid-template-columns: 1fr; } }
+  .agent-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent2);
+    padding-top: 2px;
+  }
+  .agent-tasks { font-size: 13.5px; color: var(--text); }
+  .agent-tasks ul { list-style: none; padding: 0; }
+  .agent-tasks ul li::before { content: '→ '; color: var(--accent3); }
+
+  /* ── STATUS BANNER ── */
+  .status-banner {
+    background: linear-gradient(135deg, #0d2040, #0d1a30);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .status-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent3);
+    box-shadow: 0 0 12px var(--accent3);
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .status-text { font-size: 15px; }
+  .status-text strong { color: var(--accent3); }
+
+  /* ── PHASE STEPS ── */
+  .phases { display: flex; flex-direction: column; gap: 0; }
+  .phase {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0;
+  }
+  .phase-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .phase-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .phase-num.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 0 16px rgba(79,142,247,0.5); }
+  .phase-line {
+    width: 2px;
+    flex: 1;
+    background: var(--border);
+    min-height: 20px;
+  }
+  .phase-content {
+    padding: 0 0 28px 20px;
+  }
+  .phase-content h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; padding-top: 6px; }
+  .phase-content .ph-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .phase-tasks { list-style: none; padding: 0; margin-top: 8px; }
+  .phase-tasks li {
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 3px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .phase-tasks li::before { content: '·'; color: var(--accent); font-size: 18px; line-height: 1; flex-shrink: 0; }
+  .phase-tasks li.done { color: var(--accent3); text-decoration: line-through; }
+  .phase-tasks li.done::before { color: var(--accent3); }
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+  .badge.now  { background: rgba(79,142,247,0.2); color: var(--accent); border: 1px solid var(--accent); }
+  .badge.done { background: rgba(82,224,156,0.15); color: var(--accent3); border: 1px solid var(--accent3); }
+  .badge.next { background: rgba(247,201,72,0.1); color: var(--accent2); border: 1px solid var(--accent2); }
+
+  /* ── DB TABLE ── */
+  .db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .db-grid { grid-template-columns: 1fr; } }
+  .db-table {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .db-table .dt-head {
+    background: var(--tag-bg);
+    padding: 10px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent2);
+    border-bottom: 1px solid var(--border);
+  }
+  .db-table .dt-body { padding: 10px 14px; }
+  .db-table .field {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 2px 0;
+  }
+  .db-table .field .fname { color: var(--text); }
+  .db-table .field .ftype { color: var(--accent); }
+  .db-table .field .fpk   { color: var(--accent2); font-size: 10px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    max-width: 960px;
+    margin: 48px auto 0;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="label">Master Plan Document · v1.0</div>
+  <h1>Single-Vendor E-Commerce<br/>Marketplace</h1>
+  <p class="sub">สำหรับการศึกษา &nbsp;·&nbsp; Laravel + MySQL &nbsp;·&nbsp; Monolithic &nbsp;·&nbsp; จัดทำโดย <span>System Architect</span></p>
+</div>
+
+<div class="container">
+
+  <!-- ── OBJECTIVE ── -->
+  <div class="card">
+    <div class="card-title">01 · Objective</div>
+    <h2><span class="icon" style="background:#1a2540">🎯</span>เป้าหมายของโปรเจกต์</h2>
+    <div class="goals">
+      <div class="goal-box">
+        <div class="g-label">หน้า User</div>
+        <p>ผู้ใช้เรียกดูสินค้า เพิ่มลงตะกร้า และสั่งซื้อ Order ได้ด้วยตัวเอง</p>
+      </div>
+      <div class="goal-box">
+        <div class="g-label">หน้า Admin</div>
+        <p>จัดการ Category / Product / Order และกดเปลี่ยนสถานะ Delivered ได้</p>
+      </div>
+      <div class="goal-box">
+        <div class="g-label">ขนาดระบบ</div>
+        <p>Small-scale · เน้นความเรียบง่าย ไม่ซับซ้อน เหมาะสำหรับการศึกษา</p>
+      </div>
+      <div class="goal-box">
+        <div class="g-label">ผลลัพธ์สุดท้าย</div>
+        <p>Web application ที่ใช้งานได้จริง พร้อม PR ทุก feature ที่เสร็จ</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TECH STACK ── -->
+  <div class="card yellow">
+    <div class="card-title">02 · Tech Stack</div>
+    <h2><span class="icon" style="background:#2a1f0a">⚙️</span>เครื่องมือที่ใช้ทั้งหมด</h2>
+    <div class="stack-grid">
+      <div class="tech-tag"><span class="dot" style="background:#f55"></span>Laravel (PHP Framework)</div>
+      <div class="tech-tag"><span class="dot" style="background:#4f8ef7"></span>MySQL</div>
+      <div class="tech-tag"><span class="dot" style="background:#52e09c"></span>Blade Templating Engine</div>
+      <div class="tech-tag"><span class="dot" style="background:#f7c948"></span>Bootstrap (via Template)</div>
+      <div class="tech-tag"><span class="dot" style="background:#c084fc"></span>User Template — Famms</div>
+      <div class="tech-tag"><span class="dot" style="background:#fb923c"></span>Admin Template — AdminTemplate</div>
+      <div class="tech-tag"><span class="dot" style="background:#94a3b8"></span>Monolithic Architecture</div>
+      <div class="tech-tag"><span class="dot" style="background:#38bdf8"></span>Laravel Session (Cart)</div>
+      <div class="tech-tag"><span class="dot" style="background:#4ade80"></span>Git + Pull Request</div>
+    </div>
+  </div>
+
+  <!-- ── AGENT TASKS ── -->
+  <div class="card green">
+    <div class="card-title">03 · Agentic Responsibilities</div>
+    <h2><span class="icon" style="background:#0d2520">🤖</span>แต่ละ Agent ต้องทำอะไร</h2>
+    <div class="agent-list">
+      <div class="agent-row">
+        <div class="agent-name">Agent: Orchestrator</div>
+        <div class="agent-tasks"><ul>
+          <li>กระจายงานให้ Agent ทุกตัวตาม dependency ของแต่ละ Phase</li>
+          <li>ตรวจสอบว่า Agent ก่อนหน้าเสร็จก่อนจึงปล่อยงาน Agent ถัดไป</li>
+          <li>ถือ Master Plan เป็น source of truth — ห้าม Agent ใดเริ่มงานโดยไม่ได้รับสัญญาณจาก Orchestrator</li>
+          <li>Dependency Order: Orchestrator → Auth → Admin → User → PR &amp; QA</li>
+        </ul></div>
+      </div>
+      <div class="agent-row">
+        <div class="agent-name">Agent: Auth<br/><span style="font-size:10px;color:var(--muted);font-weight:400">depends on: Orchestrator</span></div>
+        <div class="agent-tasks"><ul>
+          <li>สร้าง RegisterController + LoginController + LogoutController</li>
+          <li>Middleware: isAdmin — ตรวจ role === 'admin' ถ้าไม่ใช่ redirect กลับ /home</li>
+          <li>ผูก Middleware กับทุก route ใต้ /admin/*</li>
+          <li>→ PR: feat/auth</li>
+        </ul></div>
+      </div>
+      <div class="agent-row">
+        <div class="agent-name">Agent: Admin<br/><span style="font-size:10px;color:var(--muted);font-weight:400">depends on: Auth</span></div>
+        <div class="agent-tasks"><ul>
+          <li>สร้าง CRUD Category (list, add, edit, delete)</li>
+          <li>สร้าง CRUD Product พร้อม upload รูป</li>
+          <li>สร้างหน้า Order list + ปุ่มกด Delivered</li>
+        </ul></div>
+      </div>
+      <div class="agent-row">
+        <div class="agent-name">Agent: User<br/><span style="font-size:10px;color:var(--muted);font-weight:400">depends on: Auth</span></div>
+        <div class="agent-tasks"><ul>
+          <li>แสดง Product list + filter by category</li>
+          <li>ระบบ Cart (add / remove / view) ด้วย Session</li>
+          <li>Checkout form → สร้าง Order → clear Cart</li>
+        </ul></div>
+      </div>
+      <div class="agent-row">
+        <div class="agent-name">Agent: PR &amp; QA<br/><span style="font-size:10px;color:var(--muted);font-weight:400">depends on: Admin, User</span></div>
+        <div class="agent-tasks"><ul>
+          <li>ทำ PR ทุกครั้งที่ feature เสร็จ 1 ชิ้น</li>
+          <li>ตรวจ naming convention (PascalCase Module / camelCase Function)</li>
+          <li>ตรวจ route, controller, blade ให้ครบก่อน merge</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CURRENT STATUS ── -->
+  <div class="card">
+    <div class="card-title">04 · Current Status</div>
+    <h2><span class="icon" style="background:#0d1a30">📡</span>ตอนนี้กำลังทำอะไรอยู่</h2>
+    <div class="status-banner">
+      <div class="status-dot"></div>
+      <div class="status-text">
+        <strong>Phase 0 — Planning Complete</strong><br/>
+        กำลังเริ่มต้น Phase 1: Project Setup &amp; Database Migration<br/>
+        <span style="color:var(--muted);font-size:13px">รอ Agent ทำการ init Laravel project และ config MySQL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DATABASE DESIGN ── -->
+  <div class="card">
+    <div class="card-title">05 · Database Design</div>
+    <h2><span class="icon" style="background:#1a0d2a">🗄️</span>โครงสร้างฐานข้อมูล (MySQL)</h2>
+    <div class="db-grid">
+      <div class="db-table">
+        <div class="dt-head">categories</div>
+        <div class="dt-body">
+          <div class="field"><span class="fname">id</span> — <span class="ftype">bigint</span> <span class="fpk">PK</span></div>
+          <div class="field"><span class="fname">category_name</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">created_at</span> — <span class="ftype">timestamp</span></div>
+          <div class="field"><span class="fname">updated_at</span> — <span class="ftype">timestamp</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="dt-head">products</div>
+        <div class="dt-body">
+          <div class="field"><span class="fname">id</span> — <span class="ftype">bigint</span> <span class="fpk">PK</span></div>
+          <div class="field"><span class="fname">title</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">description</span> — <span class="ftype">text</span></div>
+          <div class="field"><span class="fname">image</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">category</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">quantity</span> — <span class="ftype">int</span></div>
+          <div class="field"><span class="fname">price</span> — <span class="ftype">decimal</span></div>
+          <div class="field"><span class="fname">discount_price</span> — <span class="ftype">decimal</span></div>
+          <div class="field"><span class="fname">created_at / updated_at</span> — <span class="ftype">timestamp</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="dt-head">users</div>
+        <div class="dt-body">
+          <div class="field"><span class="fname">id</span> — <span class="ftype">bigint</span> <span class="fpk">PK</span></div>
+          <div class="field"><span class="fname">name</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">email</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">password</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">role</span> — <span class="ftype">enum('admin','user')</span></div>
+          <div class="field"><span class="fname">created_at / updated_at</span> — <span class="ftype">timestamp</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="dt-head">carts</div>
+        <div class="dt-body">
+          <div class="field"><span class="fname">id</span> — <span class="ftype">bigint</span> <span class="fpk">PK</span></div>
+          <div class="field"><span class="fname">name, email, phone</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">address</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">product_title</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">price</span> — <span class="ftype">decimal</span></div>
+          <div class="field"><span class="fname">quantity</span> — <span class="ftype">int</span></div>
+          <div class="field"><span class="fname">image, product_id, user_id</span> — <span class="ftype">varchar/bigint</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="dt-head">orders</div>
+        <div class="dt-body">
+          <div class="field"><span class="fname">id</span> — <span class="ftype">bigint</span> <span class="fpk">PK</span></div>
+          <div class="field"><span class="fname">name, email, phone</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">address</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">user_id</span> — <span class="ftype">bigint</span></div>
+          <div class="field"><span class="fname">product_title, quantity</span> — <span class="ftype">varchar/int</span></div>
+          <div class="field"><span class="fname">price, image, product_id</span> — <span class="ftype">decimal/varchar</span></div>
+          <div class="field"><span class="fname">payment_status</span> — <span class="ftype">varchar</span></div>
+          <div class="field"><span class="fname">delivery_status</span> — <span class="ftype">varchar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASES ── -->
+  <div class="card red">
+    <div class="card-title">06 · Project Phases</div>
+    <h2><span class="icon" style="background:#2a0d0d">🗺️</span>ขั้นตอนการพัฒนาทั้งหมด</h2>
+    <div class="phases">
+
+      <div class="phase">
+        <div class="phase-left">
+          <div class="phase-num done">0</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="ph-label">Phase 0</div>
+          <h3>Planning &amp; Architecture Design <span class="badge done">Done ✓</span></h3>
+          <ul class="phase-tasks">
+            <li class="done">กำหนด Requirement ทั้ง User และ Admin</li>
+            <li class="done">เลือก Tech Stack และ Template</li>
+            <li class="done">ออกแบบ Database Schema</li>
+            <li class="done">จัดทำ Master Plan Document ฉบับนี้</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <div class="phase-num active">1</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="ph-label">Phase 1 · depends on Phase 0 (Orchestrator)</div>
+          <h3>Project Setup &amp; Database <span class="badge now">Now</span></h3>
+          <ul class="phase-tasks">
+            <li>Init Laravel project + .env config</li>
+            <li>สร้าง Migration: categories, products, carts, orders</li>
+            <li>ติดตั้ง Template User (Famms) เข้า Blade layout</li>
+            <li>ติดตั้ง Template Admin เข้า Blade layout</li>
+            <li>Seeder ข้อมูลตัวอย่าง</li>
+            <li>→ PR: feat/project-setup</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <div class="phase-num">1.5</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="ph-label">Phase 1.5 · depends on Phase 1</div>
+          <h3>Authentication &amp; Role Guard <span class="badge next">Next</span></h3>
+          <ul class="phase-tasks">
+            <li>สร้าง RegisterController + LoginController + LogoutController</li>
+            <li>Blade views: หน้า login, หน้า register</li>
+            <li>สร้าง Middleware: IsAdmin — ตรวจ Auth::user()->role === 'admin'</li>
+            <li>ผูก Middleware กับ route group /admin/* ทั้งหมด</li>
+            <li>ถ้าไม่ใช่ Admin → redirect('/') พร้อม flash message "Unauthorized"</li>
+            <li>Seeder: สร้าง admin user ตัวอย่าง 1 account</li>
+            <li>→ PR: feat/auth</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <div class="phase-num">2</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="ph-label">Phase 2 · depends on Phase 1.5</div>
+          <h3>Admin — Category &amp; Product</h3>
+          <ul class="phase-tasks">
+            <li>CategoryController: index, create, store, edit, update, destroy</li>
+            <li>ProductController: index, create, store, edit, update, destroy</li>
+            <li>Blade views ทั้งหมด (list, form)</li>
+            <li>Upload รูปสินค้า → storage/public</li>
+            <li>→ PR: feat/admin-category &amp; feat/admin-product</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <div class="phase-num">3</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="ph-label">Phase 3 · depends on Phase 2</div>
+          <h3>Admin — Order Management</h3>
+          <ul class="phase-tasks">
+            <li>OrderController: index (list all orders)</li>
+            <li>ปุ่ม "Mark as Delivered" → update delivery_status</li>
+            <li>Blade: ตาราง order พร้อม status badge</li>
+            <li>→ PR: feat/admin-order</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <div class="phase-num">4</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="ph-label">Phase 4 · depends on Phase 1.5</div>
+          <h3>User — Product Browsing &amp; Cart</h3>
+          <ul class="phase-tasks">
+            <li>UserProductController: แสดงสินค้า, filter by category</li>
+            <li>CartController: addToCart, removeFromCart, viewCart (Session)</li>
+            <li>Blade: Product grid, cart page</li>
+            <li>→ PR: feat/user-product &amp; feat/user-cart</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <div class="phase-num">5</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="ph-label">Phase 5 · depends on Phase 4</div>
+          <h3>User — Checkout &amp; Order</h3>
+          <ul class="phase-tasks">
+            <li>CheckoutController: form รับ name, email, phone, address</li>
+            <li>สร้าง Order record จาก Cart → clear cart session</li>
+            <li>หน้า "สั่งซื้อสำเร็จ" confirmation</li>
+            <li>→ PR: feat/user-checkout</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <div class="phase-num">6</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="ph-label">Phase 6 · depends on Phase 3, 5</div>
+          <h3>Final QA &amp; Cleanup</h3>
+          <ul class="phase-tasks">
+            <li>ตรวจ naming convention ครบทุกไฟล์</li>
+            <li>ทดสอบ flow ทั้ง User และ Admin end-to-end</li>
+            <li>ลบ debug code / console.log ออก</li>
+            <li>→ PR: chore/final-cleanup</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── NAMING CONVENTION ── -->
+  <div class="card">
+    <div class="card-title">07 · Coding Convention</div>
+    <h2><span class="icon" style="background:#1a1a0d">📐</span>กฎการตั้งชื่อ</h2>
+    <div class="goals">
+      <div class="goal-box">
+        <div class="g-label">Module / Class (PascalCase)</div>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent3)">
+          ProductController<br/>
+          CategoryController<br/>
+          OrderController
+        </p>
+      </div>
+      <div class="goal-box">
+        <div class="g-label">Function / Method (camelCase)</div>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent)">
+          addToCart()<br/>
+          markAsDelivered()<br/>
+          getProductList()
+        </p>
+      </div>
+      <div class="goal-box">
+        <div class="g-label">Logic</div>
+        <p>เรียบง่ายที่สุด ไม่เน้น best practices ไม่ over-engineer</p>
+      </div>
+      <div class="goal-box">
+        <div class="g-label">Functions</div>
+        <p>ห้ามสร้าง function ที่ไม่จำเป็น — ถ้า logic ใช้แค่ครั้งเดียวให้เขียนตรงจุดนั้นเลย ไม่ต้อง wrap เป็น function</p>
+      </div>
+      <div class="goal-box">
+        <div class="g-label">Files</div>
+        <p>รวม logic ไว้ในไฟล์เดียวให้มากที่สุด ไม่แยกไฟล์โดยไม่จำเป็น</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  MASTER PLAN v1.1 &nbsp;·&nbsp; Single-Vendor E-Commerce &nbsp;·&nbsp; จัดทำโดย System Architect &nbsp;·&nbsp; 2026
+</div>
+
+</body>
+</html>

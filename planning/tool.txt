@@ -1,0 +1,16 @@
+Tool dev
+
+use framework:laravel
+
+template user:https://themewagon.github.io/famms/
+template admin:https://github.com/yaminshakil/AdminTemplate/tree/master
+
+Architecture: Monolithic Architecture
+
+database design:
+use databse: mysql
+-categories: id , category_name ,create_at,updated_at
+-products: id,title,description,image,category,quantity,price,discount_price,create_at,updated_at
+-carts: id,name,email,phone,address,product_title,price,quantity,image,product_id,user_id,create_at,updated_at
+-order: id,name,email,phone,address,user_id,product_title,quantity,price,image,product_id,payment_status,delivery_status,create_at,updated
+
